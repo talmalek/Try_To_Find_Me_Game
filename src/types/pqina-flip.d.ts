@@ -1,16 +1,16 @@
 declare module '@pqina/flip' {
-  export interface TickValue {
-    min: string;
-    sec: string;
-  }
+  export type TickValue =
+    | { m1: string; m2: string; s1: string; s2: string }
+    | string
+    | number;
 
   export interface TickInstance {
-    value: TickValue | string | number;
+    value: TickValue;
     destroy?: () => void;
   }
 
   export interface TickDOM {
-    create(element: HTMLElement, options?: { value?: TickValue | string | number }): TickInstance;
+    create(element: HTMLElement, options?: { value?: TickValue }): TickInstance;
     destroy(element: HTMLElement): void;
   }
 

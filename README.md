@@ -20,13 +20,13 @@ A client-side, zero-runtime-AI *Where's Wally?*-style hidden-object web game fea
 
 ## How the Assets Were Generated
 
-1. **8K×8K Cruise Ship Map (`Map 4`)**:
-   - Generated a `1:1` Franco-Belgian *ligne claire* harbor & mega cruise ship blueprint.
-   - Split into 4 quadrants (`scripts/split-blueprint.mjs`), enhanced each quadrant independently, and assembled a clean `2048×2048` base (`master_2k.png`).
-   - Ran **4× line-art super-resolution (`RealESRGAN_x4plus_anime_6B`)** on a Google Colab T4 GPU (`scripts/upscale_colab.py`) to produce a razor-sharp `8192×8192` master without pixelation at `1:1 Native` zoom.
-   - Sliced into a `512×512` WebP Deep Zoom (`DZI`) tile pyramid (`scripts/slice-and-tile-8k.mjs`) so browsers stream only visible tiles.
+1. **8K×8K Cruise Ship Map (`Map 4`) — Built-In Nano Banana 3 License**:
+   - Generated a `1:1` Franco-Belgian *ligne claire* harbor & mega cruise ship blueprint directly via the user's built-in Antigravity license (**Nano Banana 3** `image-generator`).
+   - Split into 4 quadrants (`scripts/split-blueprint.mjs`) and re-rendered each quadrant independently using Nano Banana 3 with strict edge alignment, targeting **4 × 4K quadrants** stitched into one seamless `8192×8192` master image.
+   - Sliced into a `512×512` WebP Deep Zoom (`DZI`) tile pyramid (`scripts/slice-and-tile-8k.mjs`) so browsers stream only visible tiles with low RAM usage.
+   - *Optional Fallback (Colab)*: If Nano Banana 3 hits its license quota (`HTTP 429`) or outputs `1024×1024` tiles instead of native `4K`, `scripts/upscale_colab.py` (`RealESRGAN_x4plus_anime_6B` on Colab T4) can be used as a fallback 4× line-art super-resolution step so `1:1 Native` stays razor-sharp.
 2. **Balloon Clown Sprite**:
-   - Authored in vector SVG (`assets_src/characters/clown_balloon/clown_balloon.svg`) matching the map's `3.6px` charcoal ink outlines, muted golden-hour palette, and left-down ground cast shadow.
+   - Authored cleanly in vector SVG (`assets_src/characters/clown_balloon/clown_balloon.svg` — **no Colab used**) matching the map's `3.6px` charcoal ink outlines, muted golden-hour palette, and left-down ground cast shadow.
    - Rendered to lossless transparent WebP + `256×256` avatar (`scripts/render-svg-sprite.mjs`) and verified at `1:1` next to real promenade pedestrians.
 3. **Crowd-Matched Anchors (`anchors.json`)**:
    - 15 walkable crowd spots across all 4 quadrants (`0.36×` at the distant crane pier up to `0.74×` on the foreground promenade), visually verified via `scripts/verify-anchors.mjs`.

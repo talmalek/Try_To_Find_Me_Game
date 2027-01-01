@@ -67,7 +67,8 @@ export interface CharacterMeta {
 
 ---
 
-## 4. Non-Functional Requirements
+## 4. Asset Pipeline & Non-Functional Requirements
+- **Primary Asset Workflow (Nano Banana 3 License)**: Master maps and 4 aligned `4K` quadrants are generated via the user's built-in Antigravity **Nano Banana 3** license and sliced into WebP DZI tiles. Character sprites use matched *ligne claire* SVG (`render-svg-sprite.mjs`) or Nano Banana 3 when quota allows. Colab T4 (`RealESRGAN_x4plus_anime_6B`) is strictly an optional fallback if license quota (`HTTP 429`) is exhausted or tiles need 4× super-resolution.
 - **Zero Runtime Network/AI**: All tiles, sprites, and JSON load statically from `public/assets/`.
 - **Strict TypeScript**: `tsc -b` with `noUnusedLocals`, `noUnusedParameters`, and zero `any` types.
 - **Resource Safety**: OpenSeadragon viewers, `Tick.DOM` instances, and `requestAnimationFrame` loops are destroyed/cancelled cleanly on unmount.

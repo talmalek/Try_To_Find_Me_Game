@@ -4,33 +4,34 @@ Use this exact workflow tomorrow when adding new maps (`map_01`–`map_03`, etc.
 
 ---
 
-## 1. Adding a New 8K Map
+## 1. Adding a New 8K Map (Primary: Nano Banana 3 License)
 
-### Step A: Generate Base & 4 Quadrants
-1. Generate a `1:1` master blueprint in *ligne claire* / *Where's Wally* style (crisp dark ink outlines, zero text/watermarks).
+### Step A: Generate Blueprint & 4 Aligned 4K Quadrants
+1. Pass a style reference image (or prompt) to the built-in Antigravity **Nano Banana 3** (`image-generator`) tool using your user license to generate the `1:1` *ligne claire* master blueprint (zero text/watermarks).
 2. Split into 4 quadrants:
    ```bash
    node scripts/split-blueprint.mjs <path-to-blueprint>
    ```
-3. Enhance each of the 4 quadrants (`raw_tl.png`, `raw_tr.png`, `raw_bl.png`, `raw_br.png`) with strict edge preservation, save as `assets_src/<map_id>/q_{tl,tr,bl,br}.png`, and stitch the native `2048×2048` base (`master_2k.png`).
+3. Using **Nano Banana 3** with each quadrant as reference (`raw_tl.png`, `raw_tr.png`, `raw_bl.png`, `raw_br.png`), request **4 aligned `4K` (`4096×4096`) quadrants** with strict edge preservation, and save them as `assets_src/<map_id>/q_{tl,tr,bl,br}.png`.
+4. Stitch the 4 quadrants into the `8192×8192` master canvas (`assets_src/<map_id>/master_<map_id>.png`).
 
-> **Important Lesson:** Never stretch `1024×1024` quadrants to `4096×4096` with Lanczos — `1:1 Native` zoom will look blurry. Always run AI line-art super-resolution!
+> **Important Lesson:** Never stretch `1024×1024` tiles to `4096×4096` with Lanczos — `1:1 Native` zoom will look blurry.
 
-### Step B: 4× Super-Resolution to Crisp `8192×8192` on Colab T4
-1. Provision a T4 GPU (not L4 if capacity returns 503):
-   ```bash
-   colab new --gpu T4 -s map-upscale
-   colab upload -s map-upscale assets_src/<map_id>/master_2k.png /content/master_2k.png
-   colab exec -s map-upscale -f scripts/upscale_colab.py
-   colab download -s map-upscale /content/master_map_04_8k.png assets_src/<map_id>/master_<map_id>.png
-   colab stop -s map-upscale && colab sessions
-   ```
-   (`scripts/upscale_colab.py` uses `RealESRGAN_x4plus_anime_6B`, producing crisp ink lines and smooth flat colors in ~22s on T4.)
-
-### Step C: Slice DZI Tile Pyramid
+### Step B: Slice DZI Tile Pyramid
 Run `node scripts/slice-and-tile-8k.mjs` (update `SRC_DIR` / `PUBLIC_MAP_DIR` for the new `map_id`) to generate:
 - `public/assets/maps/<map_id>/scene.dzi` + `scene_files/` (`512×512` WebP Q=90)
 - `public/assets/maps/<map_id>/thumbnail.webp`
+
+### Step C: Optional Fallback (Colab T4 — Only If Nano Banana 3 Fails or Hits Quota)
+If Nano Banana 3 hits its license quota (`HTTP 429`) or returns `1024×1024` outputs instead of `4096×4096`, stitch the native `2048×2048` base (`master_2k.png`) and run **4× line-art super-resolution (`RealESRGAN_x4plus_anime_6B`)** on a Colab T4 GPU:
+```bash
+colab new --gpu T4 -s map-upscale
+colab upload -s map-upscale assets_src/<map_id>/master_2k.png /content/master_2k.png
+colab exec -s map-upscale -f scripts/upscale_colab.py
+colab download -s map-upscale /content/master_map_04_8k.png assets_src/<map_id>/master_<map_id>.png
+colab stop -s map-upscale && colab sessions
+```
+*(Colab is strictly a fallback — it was **not** used to generate the Balloon Clown sprite, and `Qwen-Image-2.1` is too large for a T4's system RAM.)*
 
 ### Step D: Author & Visually Verify `anchors.json`
 1. Create `public/assets/maps/<map_id>/anchors.json` placing `(x, y)` **only in walkable/crowd zones** (never on water, roofs, or walls) with perspective-matched `scale`:
