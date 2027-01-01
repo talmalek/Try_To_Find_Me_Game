@@ -16,7 +16,7 @@ interface MapViewerProps {
   tileSources: string;
   mapWidth: number;
   mapHeight: number;
-  activeTarget: ActiveTarget | null;
+  activeTargets: ActiveTarget[];
   hintCircle: HintCircle | null;
   missPulse: MissPulse | null;
   onMapClick: (imgPoint: ImageCoords, screenPxPerImgPx: number) => void;
@@ -28,7 +28,7 @@ export const MapViewer = forwardRef<MapViewerHandle, MapViewerProps>(
       tileSources,
       mapWidth,
       mapHeight,
-      activeTarget,
+      activeTargets,
       hintCircle,
       missPulse,
       onMapClick,
@@ -37,9 +37,7 @@ export const MapViewer = forwardRef<MapViewerHandle, MapViewerProps>(
   ) {
     const containerRef = useRef<HTMLDivElement | null>(null);
     const viewerRef = useRef<OpenSeadragon.Viewer | null>(null);
-    const targetOverlayElRef = useRef<HTMLImageElement | null>(null);
-    const foundRingElRef = useRef<HTMLDivElement | null>(null);
-    const hintCircleElRef = useRef<HTMLDivElement | null>(null);
+    const overlaysRef = useRef<HTMLElement[]>([]);
     const missOverlayElRef = useRef<HTMLDivElement | null>(null);
     const onMapClickRef = useRef(onMapClick);
     onMapClickRef.current = onMapClick;
@@ -67,6 +65,7 @@ export const MapViewer = forwardRef<MapViewerHandle, MapViewerProps>(
       const viewer = OpenSeadragon({
         element: container,
         tileSources,
+        drawer: 'canvas',
         showNavigationControl: false,
         constrainDuringPan: true,
         visibilityRatio: 1.0,
@@ -112,103 +111,96 @@ export const MapViewer = forwardRef<MapViewerHandle, MapViewerProps>(
       });
 
       return () => {
-        targetOverlayElRef.current = null;
-        foundRingElRef.current = null;
-        hintCircleElRef.current = null;
+        overlaysRef.current = [];
         missOverlayElRef.current = null;
         viewer.destroy();
         viewerRef.current = null;
       };
     }, [tileSources, mapWidth, mapHeight]);
 
-    // Sync embedded hidden sprite overlay (Layer 1), 1000% Hint zone, and Found ring (Layer 3)
+    // Sync all embedded target sprites, found rings, and active 1000% Hint zone
     useEffect(() => {
       const viewer = viewerRef.current;
       if (!viewer) return;
 
+      const clearOverlays = () => {
+        if (viewer.isOpen()) {
+          for (const el of overlaysRef.current) {
+            viewer.removeOverlay(el);
+          }
+        }
+        overlaysRef.current = [];
+      };
+
       const syncOverlays = () => {
-        if (targetOverlayElRef.current) {
-          viewer.removeOverlay(targetOverlayElRef.current);
-          targetOverlayElRef.current = null;
-        }
-        if (foundRingElRef.current) {
-          viewer.removeOverlay(foundRingElRef.current);
-          foundRingElRef.current = null;
-        }
-        if (hintCircleElRef.current) {
-          viewer.removeOverlay(hintCircleElRef.current);
-          hintCircleElRef.current = null;
+        clearOverlays();
+        if (!viewer.world.getItemAt(0)) return;
+
+        const nextOverlays: HTMLElement[] = [];
+
+        for (const target of activeTargets) {
+          const { spriteRect, hitboxRect, pose, anchor, found } = target;
+
+          const img = document.createElement('img');
+          img.src = pose.src;
+          img.alt = '';
+          img.draggable = false;
+          img.className = 'embedded-target-sprite';
+          if (typeof anchor.brightness === 'number' && anchor.brightness !== 1) {
+            img.style.filter = `brightness(${anchor.brightness})`;
+          }
+          if (typeof anchor.rotationDeg === 'number' && anchor.rotationDeg !== 0) {
+            img.style.transform = `rotate(${anchor.rotationDeg}deg)`;
+          }
+
+          viewer.addOverlay({
+            element: img,
+            location: viewer.viewport.imageToViewportRectangle(
+              spriteRect.x,
+              spriteRect.y,
+              spriteRect.width,
+              spriteRect.height
+            ),
+          });
+          nextOverlays.push(img);
+
+          if (found) {
+            const pad = Math.max(hitboxRect.width, hitboxRect.height) * 0.25;
+            const cx = hitboxRect.x + hitboxRect.width / 2;
+            const cy = hitboxRect.y + hitboxRect.height / 2;
+            const size = Math.max(hitboxRect.width, hitboxRect.height) + pad * 2;
+
+            const ring = document.createElement('div');
+            ring.className = 'found-ring-overlay';
+            viewer.addOverlay({
+              element: ring,
+              location: viewer.viewport.imageToViewportRectangle(
+                cx - size / 2,
+                cy - size / 2,
+                size,
+                size
+              ),
+            });
+            nextOverlays.push(ring);
+          }
         }
 
-        if (!activeTarget || !viewer.world.getItemAt(0)) return;
-
-        const { spriteRect, hitboxRect, pose, anchor, found } = activeTarget;
-
-        const img = document.createElement('img');
-        img.src = pose.src;
-        img.alt = '';
-        img.draggable = false;
-        img.className = 'embedded-target-sprite';
-        const filters: string[] = [];
-        if (typeof anchor.brightness === 'number' && anchor.brightness !== 1) {
-          filters.push(`brightness(${anchor.brightness})`);
-        }
-        if (filters.length > 0) {
-          img.style.filter = filters.join(' ');
-        }
-        if (typeof anchor.rotationDeg === 'number' && anchor.rotationDeg !== 0) {
-          img.style.transform = `rotate(${anchor.rotationDeg}deg)`;
-        }
-
-        const vpRect = viewer.viewport.imageToViewportRectangle(
-          spriteRect.x,
-          spriteRect.y,
-          spriteRect.width,
-          spriteRect.height
-        );
-        viewer.addOverlay({
-          element: img,
-          location: vpRect,
-        });
-        targetOverlayElRef.current = img;
-
-        if (hintCircle && !found) {
+        if (hintCircle) {
           const circleEl = document.createElement('div');
           circleEl.className = 'hint-circle-overlay';
-          const circleRect = viewer.viewport.imageToViewportRectangle(
-            hintCircle.cx - hintCircle.radius,
-            hintCircle.cy - hintCircle.radius,
-            hintCircle.radius * 2,
-            hintCircle.radius * 2
-          );
           viewer.addOverlay({
             element: circleEl,
-            location: circleRect,
+            location: viewer.viewport.imageToViewportRectangle(
+              hintCircle.cx - hintCircle.radius,
+              hintCircle.cy - hintCircle.radius,
+              hintCircle.radius * 2,
+              hintCircle.radius * 2
+            ),
           });
-          hintCircleElRef.current = circleEl;
+          nextOverlays.push(circleEl);
         }
 
-        if (found) {
-          const pad = Math.max(hitboxRect.width, hitboxRect.height) * 0.25;
-          const cx = hitboxRect.x + hitboxRect.width / 2;
-          const cy = hitboxRect.y + hitboxRect.height / 2;
-          const size = Math.max(hitboxRect.width, hitboxRect.height) + pad * 2;
-
-          const ring = document.createElement('div');
-          ring.className = 'found-ring-overlay';
-
-          const ringRect = viewer.viewport.imageToViewportRectangle(
-            cx - size / 2,
-            cy - size / 2,
-            size,
-            size
-          );
-          viewer.addOverlay({
-            element: ring,
-            location: ringRect,
-          });
-          foundRingElRef.current = ring;
-        }
+        overlaysRef.current = nextOverlays;
       };
 
       if (viewer.isOpen()) {
@@ -217,23 +209,8 @@ export const MapViewer = forwardRef<MapViewerHandle, MapViewerProps>(
         viewer.addOnceHandler('open', syncOverlays);
       }
 
-      return () => {
-        if (viewer.isOpen()) {
-          if (targetOverlayElRef.current) {
-            viewer.removeOverlay(targetOverlayElRef.current);
-            targetOverlayElRef.current = null;
-          }
-          if (foundRingElRef.current) {
-            viewer.removeOverlay(foundRingElRef.current);
-            foundRingElRef.current = null;
-          }
-          if (hintCircleElRef.current) {
-            viewer.removeOverlay(hintCircleElRef.current);
-            hintCircleElRef.current = null;
-          }
-        }
-      };
-    }, [activeTarget, hintCircle]);
+      return clearOverlays;
+    }, [activeTargets, hintCircle]);
 
     // Subtle expanding ripple on miss clicks
     useEffect(() => {
@@ -250,15 +227,14 @@ export const MapViewer = forwardRef<MapViewerHandle, MapViewerProps>(
       const ripple = document.createElement('div');
       ripple.className = 'miss-ripple-overlay';
 
-      const rect = viewer.viewport.imageToViewportRectangle(
-        missPulse.x - sizeImg / 2,
-        missPulse.y - sizeImg / 2,
-        sizeImg,
-        sizeImg
-      );
       viewer.addOverlay({
         element: ripple,
-        location: rect,
+        location: viewer.viewport.imageToViewportRectangle(
+          missPulse.x - sizeImg / 2,
+          missPulse.y - sizeImg / 2,
+          sizeImg,
+          sizeImg
+        ),
       });
       missOverlayElRef.current = ripple;
 

@@ -1,0 +1,18 @@
+{
+  "id": "ice_cream_stand",
+  "displayName": "Ice Cream Stand",
+  "avatar": "assets/characters/ice_cream_stand/avatar.webp",
+  "baseHeightPx": 384,
+  "poses": [
+    {
+      "id": "standing",
+      "src": "assets/characters/ice_cream_stand/pose_standing.webp",
+      "hitbox": {
+        "x": 0.16,
+        "y": 0.08,
+        "w": 0.72,
+        "h": 0.84
+      }
+    }
+  ]
+}

@@ -44,6 +44,7 @@ export function FlipClock({ elapsedMs }: FlipClockProps) {
 
     const tickEl = document.createElement('div');
     tickEl.className = 'tick flip-clock';
+    tickEl.setAttribute('aria-hidden', 'true');
     tickEl.innerHTML =
       '<div data-layout="horizontal center" class="flip-clock-row">' +
       '<span data-key="m1" data-view="flip"></span>' +
@@ -84,6 +85,7 @@ export function FlipClock({ elapsedMs }: FlipClockProps) {
     <div
       ref={hostRef}
       className="flip-clock-wrap"
+      role="timer"
       aria-label={`Elapsed time ${key}`}
     />
   );

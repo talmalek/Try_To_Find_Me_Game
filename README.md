@@ -1,6 +1,6 @@
 # Try To Find Me — High-Density 8K Hidden-Object Game
 
-A client-side, zero-runtime-AI *Where's Wally?*-style hidden-object web game featuring an **`8192×8192` Deep Zoom** mega cruise ship illustration, perspective-matched crowd anchors, a **`@pqina/flip`** split-flap timer, and a **1000% zone Hint** system.
+A client-side, zero-runtime-AI *Where's Wally?*-style hidden-object web game featuring an **`8192×8192` Deep Zoom** mega cruise ship illustration, **two hidden items** (**Balloon Clown** & **Ice Cream Stand**) placed randomly at perspective-matched crowd anchors, an authentic **`@pqina/flip`** split-flap timer, and a **1000% zone Hint** system.
 
 **Live Game:** [https://talmalek.github.io/Try_To_Find_Me_Game/](https://talmalek.github.io/Try_To_Find_Me_Game/)
 
@@ -8,9 +8,9 @@ A client-side, zero-runtime-AI *Where's Wally?*-style hidden-object web game fea
 
 ## Screenshots
 
-| 8K Cruise Ship Map Overview | Balloon Clown — 1:1 Crowd Blend |
-| :---: | :---: |
-| ![Map 4 Overview](docs/screenshots/map_overview.webp) | ![Clown Blend Preview](docs/screenshots/clown_blend_preview.png) |
+| 8K Cruise Ship Map Overview | Balloon Clown — 1:1 Crowd Blend | Ice Cream Stand — 1:1 Crowd Blend |
+| :---: | :---: | :---: |
+| ![Map 4 Overview](docs/screenshots/map_overview.webp) | ![Clown Blend Preview](docs/screenshots/clown_blend_preview.png) | ![Ice Cream Stand Blend Preview](docs/screenshots/ice_cream_blend_preview.png) |
 
 | 15 Verified Crowd-Matched Spawn Anchors (`0.36×` – `0.74×`) |
 | :---: |
