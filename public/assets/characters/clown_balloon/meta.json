@@ -1,0 +1,18 @@
+{
+  "id": "clown_balloon",
+  "displayName": "Balloon Clown",
+  "avatar": "assets/characters/clown_balloon/avatar.webp",
+  "baseHeightPx": 384,
+  "poses": [
+    {
+      "id": "standing",
+      "src": "assets/characters/clown_balloon/pose_standing.webp",
+      "hitbox": {
+        "x": 0.24,
+        "y": 0.06,
+        "w": 0.66,
+        "h": 0.88
+      }
+    }
+  ]
+}

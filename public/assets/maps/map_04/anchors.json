@@ -1,0 +1,157 @@
+{
+  "mapId": "map_04",
+  "width": 8192,
+  "height": 8192,
+  "anchors": [
+    {
+      "id": "bl_promenade_market_center",
+      "x": 1455,
+      "y": 5650,
+      "scale": 0.72,
+      "brightness": 1.0,
+      "zone": "crowd",
+      "difficulty": "medium",
+      "allowedPoses": ["standing"]
+    },
+    {
+      "id": "bl_promenade_south_square",
+      "x": 1790,
+      "y": 7690,
+      "scale": 0.74,
+      "brightness": 0.98,
+      "zone": "crowd",
+      "difficulty": "easy",
+      "allowedPoses": ["standing"]
+    },
+    {
+      "id": "bl_promenade_pier_south",
+      "x": 2390,
+      "y": 7060,
+      "scale": 0.72,
+      "brightness": 1.0,
+      "zone": "street",
+      "difficulty": "easy",
+      "allowedPoses": ["standing"]
+    },
+    {
+      "id": "bl_promenade_upper_quay",
+      "x": 1755,
+      "y": 5240,
+      "scale": 0.64,
+      "brightness": 0.97,
+      "zone": "crowd",
+      "difficulty": "medium",
+      "allowedPoses": ["standing"]
+    },
+    {
+      "id": "bl_dock_gangway_crowd",
+      "x": 2745,
+      "y": 5765,
+      "scale": 0.60,
+      "brightness": 0.96,
+      "zone": "crowd",
+      "difficulty": "hard",
+      "allowedPoses": ["standing"]
+    },
+    {
+      "id": "bl_promenade_mid_plaza",
+      "x": 2050,
+      "y": 6260,
+      "scale": 0.70,
+      "brightness": 0.99,
+      "zone": "crowd",
+      "difficulty": "medium",
+      "allowedPoses": ["standing"]
+    },
+    {
+      "id": "tl_town_promenade_left",
+      "x": 1495,
+      "y": 1775,
+      "scale": 0.48,
+      "brightness": 0.98,
+      "zone": "crowd",
+      "difficulty": "hard",
+      "allowedPoses": ["standing"]
+    },
+    {
+      "id": "tl_town_promenade_right",
+      "x": 2955,
+      "y": 1505,
+      "scale": 0.44,
+      "brightness": 0.98,
+      "zone": "crowd",
+      "difficulty": "hard",
+      "allowedPoses": ["standing"]
+    },
+    {
+      "id": "tl_sports_court_deck",
+      "x": 2020,
+      "y": 2265,
+      "scale": 0.42,
+      "brightness": 1.0,
+      "zone": "rooftop",
+      "difficulty": "hard",
+      "allowedPoses": ["standing"]
+    },
+    {
+      "id": "tl_stern_left_quay",
+      "x": 440,
+      "y": 3785,
+      "scale": 0.56,
+      "brightness": 0.97,
+      "zone": "crowd",
+      "difficulty": "hard",
+      "allowedPoses": ["standing"]
+    },
+    {
+      "id": "tr_crane_pier_workers",
+      "x": 5505,
+      "y": 932,
+      "scale": 0.36,
+      "brightness": 1.0,
+      "zone": "street",
+      "difficulty": "hard",
+      "allowedPoses": ["standing"]
+    },
+    {
+      "id": "tr_red_lighthouse_pier",
+      "x": 7500,
+      "y": 2320,
+      "scale": 0.42,
+      "brightness": 1.0,
+      "zone": "street",
+      "difficulty": "hard",
+      "allowedPoses": ["standing"]
+    },
+    {
+      "id": "bl_bottom_crates_quay",
+      "x": 3240,
+      "y": 7630,
+      "scale": 0.68,
+      "brightness": 0.99,
+      "zone": "crowd",
+      "difficulty": "medium",
+      "allowedPoses": ["standing"]
+    },
+    {
+      "id": "br_bow_deck_party",
+      "x": 6955,
+      "y": 6545,
+      "scale": 0.58,
+      "brightness": 1.02,
+      "zone": "crowd",
+      "difficulty": "medium",
+      "allowedPoses": ["standing"]
+    },
+    {
+      "id": "br_mid_bridge_deck",
+      "x": 6035,
+      "y": 5185,
+      "scale": 0.48,
+      "brightness": 1.0,
+      "zone": "balcony",
+      "difficulty": "hard",
+      "allowedPoses": ["standing"]
+    }
+  ]
+}

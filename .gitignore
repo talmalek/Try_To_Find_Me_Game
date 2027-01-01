@@ -1,0 +1,12 @@
+# Dependencies & build output
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Raw high-res source images & intermediate renders (165MB+ PNGs stay local)
+assets_src/
+
+# OS / Editor
+.DS_Store
+*.log
